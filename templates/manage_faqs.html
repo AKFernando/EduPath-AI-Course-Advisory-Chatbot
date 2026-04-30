@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage FAQs - EduPath AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="brand">
+                <div class="brand-logo">🎓</div>
+                <div class="brand-text">
+                    <p class="brand-title">EduPath AI</p>
+                    <p class="brand-subtitle">Admin</p>
+                </div>
+            </div>
+            <div class="admin-links">
+                <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('admin.unknown_questions') }}">Unknown Questions</a>
+                <a href="{{ url_for('admin.faqs') }}">Manage FAQs</a>
+                <a href="{{ url_for('admin.courses') }}">Manage Courses</a>
+                <a href="{{ url_for('admin.branches') }}">Manage Branches</a>
+                <a href="{{ url_for('admin.logout') }}">Logout</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <h2 class="page-title">Manage FAQs</h2>
+            <p class="page-subtitle">Create, edit, and delete FAQ entries used by the chatbot.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}<p class="flash">{{ messages[0] }}</p>{% endif %}
+            {% endwith %}
+
+            <div class="form-card">
+                <h3>Add New FAQ</h3>
+                <form method="POST">
+                    <div class="field">
+                        <label>Intent</label>
+                        <input type="text" name="intent" placeholder="e.g., fees, registration, timetable" required>
+                    </div>
+                    <div class="field">
+                        <label>Question</label>
+                        <input type="text" name="question" placeholder="FAQ question" required>
+                    </div>
+                    <div class="field">
+                        <label>Answer</label>
+                        <textarea name="answer" placeholder="Write a clear, student-friendly answer..." required></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Keywords</label>
+                        <input type="text" name="keywords" placeholder="comma separated (optional)">
+                    </div>
+                    <button class="btn" type="submit">Add FAQ</button>
+                </form>
+            </div>
+
+            <table>
+                <tr><th>Intent</th><th>Question</th><th>Actions</th></tr>
+                {% for faq in faqs %}
+                    <tr>
+                        <td>{{ faq.intent }}</td>
+                        <td>{{ faq.question }}</td>
+                        <td>
+                            <details>
+                                <summary>Edit</summary>
+                                <form method="POST" class="inline-edit-form">
+                                    <input type="hidden" name="faq_id" value="{{ faq._id }}">
+                                    <div class="field">
+                                        <label>Intent</label>
+                                        <input type="text" name="intent" value="{{ faq.intent }}" required>
+                                    </div>
+                                    <div class="field">
+                                        <label>Question</label>
+                                        <input type="text" name="question" value="{{ faq.question }}" required>
+                                    </div>
+                                    <div class="field">
+                                        <label>Answer</label>
+                                        <textarea name="answer" required>{{ faq.answer }}</textarea>
+                                    </div>
+                                    <div class="field">
+                                        <label>Keywords</label>
+                                        <input type="text" name="keywords" value="{{ faq.keywords | join(', ') }}">
+                                    </div>
+                                    <button class="btn" type="submit">Save Changes</button>
+                                </form>
+                            </details>
+                            <form method="POST" class="inline-form">
+                                <input type="hidden" name="faq_id" value="{{ faq._id }}">
+                                <input type="hidden" name="action" value="delete">
+                                <button class="btn btn-danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </main>
+    </div>
+</body>
+</html>

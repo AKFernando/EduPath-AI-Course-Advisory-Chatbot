@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EduPath AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="brand">
+                <div class="brand-logo">🎓</div>
+                <div class="brand-text">
+                    <p class="brand-title">EduPath AI</p>
+                    <p class="brand-subtitle">Admin</p>
+                </div>
+            </div>
+            <div class="admin-links">
+                <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('admin.unknown_questions') }}">Unknown Questions</a>
+                <a href="{{ url_for('admin.faqs') }}">Manage FAQs</a>
+                <a href="{{ url_for('admin.courses') }}">Manage Courses</a>
+                <a href="{{ url_for('admin.branches') }}">Manage Branches</a>
+                <a href="{{ url_for('admin.logout') }}">Logout</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <h2 class="page-title">Admin Dashboard</h2>
+            <p class="page-subtitle">Quick stats for your knowledge base and chatbot usage.</p>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <p class="flash">{{ messages[0] }}</p>
+                {% endif %}
+            {% endwith %}
+
+            <div class="stats-grid">
+                <div class="stat-box"><h3>{{ stats.total_courses }}</h3><p>Total Courses</p></div>
+                <div class="stat-box"><h3>{{ stats.total_faqs }}</h3><p>Total FAQs</p></div>
+                <div class="stat-box"><h3>{{ stats.pending_unknown }}</h3><p>Pending Unknown Questions</p></div>
+                <div class="stat-box"><h3>{{ stats.total_messages }}</h3><p>Total Chat Messages</p></div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

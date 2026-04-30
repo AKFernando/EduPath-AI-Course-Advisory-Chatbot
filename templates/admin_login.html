@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - EduPath AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+    <div class="admin-card">
+        <div class="brand">
+            <div class="brand-logo">🎓</div>
+            <div class="brand-text">
+                <p class="brand-title">EduPath AI</p>
+                <p class="brand-subtitle">Admin Portal</p>
+            </div>
+        </div>
+        <h2 style="margin-top:12px;">Admin Login</h2>
+        <p>Sign in to manage FAQs, courses, branches, and training.</p>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <p class="flash">{{ messages[0] }}</p>
+            {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <div class="field">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="admin" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button class="btn" type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>

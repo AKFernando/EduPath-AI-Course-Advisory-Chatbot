@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unknown Questions - EduPath AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="brand">
+                <div class="brand-logo">🎓</div>
+                <div class="brand-text">
+                    <p class="brand-title">EduPath AI</p>
+                    <p class="brand-subtitle">Admin</p>
+                </div>
+            </div>
+            <div class="admin-links">
+                <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('admin.unknown_questions') }}">Unknown Questions</a>
+                <a href="{{ url_for('admin.faqs') }}">Manage FAQs</a>
+                <a href="{{ url_for('admin.courses') }}">Manage Courses</a>
+                <a href="{{ url_for('admin.branches') }}">Manage Branches</a>
+                <a href="{{ url_for('admin.logout') }}">Logout</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <h2 class="page-title">Unknown Questions</h2>
+            <p class="page-subtitle">Train the chatbot by converting unknown questions into FAQs.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}<p class="flash">{{ messages[0] }}</p>{% endif %}
+            {% endwith %}
+
+            {% for item in questions %}
+                <div class="unknown-card">
+                    <p><strong>Question:</strong> {{ item.question }}</p>
+                    <p><strong>Status:</strong> {{ item.status }}</p>
+                    {% if item.status == "pending" %}
+                        <form method="POST">
+                            <input type="hidden" name="question_id" value="{{ item._id }}">
+                            <input type="hidden" name="original_question" value="{{ item.question }}">
+
+                            <div class="field">
+                                <label>Intent</label>
+                                <input type="text" name="intent" placeholder="e.g., fees, registration, career_paths" required>
+                            </div>
+                            <div class="field">
+                                <label>Answer</label>
+                                <textarea name="answer" placeholder="Write a clear, helpful answer..." required></textarea>
+                            </div>
+                            <div class="field">
+                                <label>Keywords</label>
+                                <input type="text" name="keywords" placeholder="comma separated (optional)">
+                            </div>
+                            <button class="btn" type="submit">Train</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </main>
+    </div>
+</body>
+</html>

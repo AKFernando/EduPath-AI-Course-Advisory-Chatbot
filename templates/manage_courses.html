@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Courses - EduPath AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="brand">
+                <div class="brand-logo">🎓</div>
+                <div class="brand-text">
+                    <p class="brand-title">EduPath AI</p>
+                    <p class="brand-subtitle">Admin</p>
+                </div>
+            </div>
+            <div class="admin-links">
+                <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('admin.unknown_questions') }}">Unknown Questions</a>
+                <a href="{{ url_for('admin.faqs') }}">Manage FAQs</a>
+                <a href="{{ url_for('admin.courses') }}">Manage Courses</a>
+                <a href="{{ url_for('admin.branches') }}">Manage Branches</a>
+                <a href="{{ url_for('admin.logout') }}">Logout</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <h2 class="page-title">Manage Courses</h2>
+            <p class="page-subtitle">Maintain course details, intakes, and timetable JSON.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}<p class="flash">{{ messages[0] }}</p>{% endif %}
+            {% endwith %}
+
+            <div class="form-card">
+                <h3>Add New Course</h3>
+                <form method="POST">
+                    <div class="field"><label>Course Name</label><input type="text" name="name" placeholder="Course Name" required></div>
+                    <div class="field"><label>Short Description</label><textarea name="short_description" placeholder="Short description..."></textarea></div>
+                    <div class="field"><label>Course Outline</label><textarea name="course_outline" placeholder="One module per line"></textarea></div>
+                    <div class="field"><label>Duration</label><input type="text" name="duration" placeholder="e.g., 18 months" required></div>
+                    <div class="field"><label>Entry Requirements</label><input type="text" name="entry_requirements" placeholder="Entry Requirements" required></div>
+                    <div class="field"><label>Fee</label><input type="text" name="fee" placeholder="Fee" required></div>
+                    <div class="field"><label>Registration Fee</label><input type="text" name="registration_fee" placeholder="Registration Fee"></div>
+                    <div class="field"><label>Remaining Balance</label><input type="text" name="remaining_balance" placeholder="Remaining Balance"></div>
+                    <div class="field"><label>Installment Monthly Range</label><input type="text" name="installment_monthly_range" placeholder="e.g., LKR 16,000 - 18,000"></div>
+                    <div class="field"><label>Installment Duration</label><input type="text" name="installment_duration" placeholder="e.g., 12-15 months"></div>
+                    <div class="field"><label>Next Intake</label><input type="text" name="next_intake" placeholder="e.g., July 2026"></div>
+                    <div class="field"><label>Upcoming Intakes</label><input type="text" name="upcoming_intakes" placeholder="comma separated"></div>
+                    <div class="field"><label>Delivery Modes</label><input type="text" name="delivery_mode" placeholder="comma separated"></div>
+                    <div class="field"><label>Delivery</label><input type="text" name="delivery" placeholder="comma separated"></div>
+                    <div class="field"><label>Branches</label><input type="text" name="branches" placeholder="comma separated"></div>
+                    <div class="field"><label>Career Paths</label><input type="text" name="career_paths" placeholder="comma separated"></div>
+                    <div class="field"><label>Careers</label><input type="text" name="careers" placeholder="comma separated"></div>
+                    <div class="field"><label>Contact Number</label><input type="text" name="contact_number" placeholder="Contact Number"></div>
+                    <div class="field"><label>Timetable Options (JSON)</label><textarea name="timetable_options" placeholder='[{"type":"Weekday","days":"Mon","time":"6-8 PM","mode":"Online","branch":"Colombo"}]'></textarea></div>
+                    <div class="field"><label>Keywords</label><input type="text" name="keywords" placeholder="comma separated"></div>
+                    <button class="btn" type="submit">Add Course</button>
+                </form>
+            </div>
+
+            <table>
+                <tr><th>Name</th><th>Duration</th><th>Fee</th><th>Actions</th></tr>
+                {% for course in courses %}
+                    <tr>
+                        <td>{{ course.name }}</td>
+                        <td>{{ course.duration }}</td>
+                        <td>{{ course.fee }}</td>
+                        <td>
+                            <details>
+                                <summary>Edit</summary>
+                                <form method="POST" class="inline-edit-form">
+                                    <input type="hidden" name="course_id" value="{{ course._id }}">
+                                    <div class="field"><label>Course Name</label><input type="text" name="name" value="{{ course.name }}" required></div>
+                                    <div class="field"><label>Short Description</label><textarea name="short_description">{{ course.short_description }}</textarea></div>
+                                    <div class="field"><label>Course Outline</label><textarea name="course_outline">{{ course.course_outline | join('\n') }}</textarea></div>
+                                    <div class="field"><label>Duration</label><input type="text" name="duration" value="{{ course.duration }}" required></div>
+                                    <div class="field"><label>Entry Requirements</label><input type="text" name="entry_requirements" value="{{ course.entry_requirements }}" required></div>
+                                    <div class="field"><label>Fee</label><input type="text" name="fee" value="{{ course.fee }}" required></div>
+                                    <div class="field"><label>Registration Fee</label><input type="text" name="registration_fee" value="{{ course.registration_fee }}"></div>
+                                    <div class="field"><label>Remaining Balance</label><input type="text" name="remaining_balance" value="{{ course.remaining_balance }}"></div>
+                                    <div class="field"><label>Installment Monthly Range</label><input type="text" name="installment_monthly_range" value="{{ course.installment_monthly_range }}"></div>
+                                    <div class="field"><label>Installment Duration</label><input type="text" name="installment_duration" value="{{ course.installment_duration }}"></div>
+                                    <div class="field"><label>Next Intake</label><input type="text" name="next_intake" value="{{ course.next_intake }}"></div>
+                                    <div class="field"><label>Upcoming Intakes</label><input type="text" name="upcoming_intakes" value="{{ course.upcoming_intakes | join(', ') }}"></div>
+                                    <div class="field"><label>Delivery Modes</label><input type="text" name="delivery_mode" value="{{ course.delivery_mode | join(', ') }}"></div>
+                                    <div class="field"><label>Delivery</label><input type="text" name="delivery" value="{{ course.delivery | join(', ') }}"></div>
+                                    <div class="field"><label>Branches</label><input type="text" name="branches" value="{{ course.branches | join(', ') }}"></div>
+                                    <div class="field"><label>Career Paths</label><input type="text" name="career_paths" value="{{ course.career_paths | join(', ') }}"></div>
+                                    <div class="field"><label>Careers</label><input type="text" name="careers" value="{{ course.careers | join(', ') }}"></div>
+                                    <div class="field"><label>Contact Number</label><input type="text" name="contact_number" value="{{ course.contact_number }}"></div>
+                                    <div class="field"><label>Timetable Options (JSON)</label><textarea name="timetable_options">{{ course.timetable_options | tojson }}</textarea></div>
+                                    <div class="field"><label>Keywords</label><input type="text" name="keywords" value="{{ course.keywords | join(', ') }}"></div>
+                                    <button class="btn" type="submit">Save Changes</button>
+                                </form>
+                            </details>
+                            <form method="POST" class="inline-form">
+                                <input type="hidden" name="course_id" value="{{ course._id }}">
+                                <input type="hidden" name="action" value="delete">
+                                <button class="btn btn-danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </main>
+    </div>
+</body>
+</html>

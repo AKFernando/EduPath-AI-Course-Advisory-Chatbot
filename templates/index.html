@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath AI - Smart Course Advisor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="student-header">
+            <div class="brand">
+                <div class="brand-logo">🎓</div>
+                <div class="brand-text">
+                    <p class="brand-title">EduPath AI</p>
+                    <p class="brand-subtitle">Smart Course Advisor</p>
+                    <p class="brand-tagline">Course guidance, fees, intakes and career pathways</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>Online • AI Assistant</span>
+            </div>
+        </header>
+
+        <main class="chat-card">
+            <div id="chatWindow" class="chat-window">
+                <div class="message bot">
+                    <div class="avatar">🎓</div>
+                    <div class="bubble">
+                        Hello! I am EduPath AI. Ask me about courses, fees, registration, and career advice.
+                    </div>
+                </div>
+            </div>
+
+            <div id="typingIndicator" class="typing hidden">
+                <span>EduPath AI is typing</span>
+                <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+
+            <div class="chat-bottom">
+                <div class="suggestions" aria-label="Suggested questions">
+                    <button class="suggest-btn" type="button">📍 Negombo branch</button>
+                    <button class="suggest-btn" type="button">🗓 Weekend classes for Software Engineering</button>
+                    <button class="suggest-btn" type="button">📅 Timetable for Networking</button>
+                    <button class="suggest-btn" type="button">⏳ Next intake for Data Science and AI</button>
+                    <button class="suggest-btn" type="button">📝 Register at Negombo branch</button>
+                    <button class="suggest-btn" type="button">💰 Installment plan for Networking</button>
+                </div>
+
+                <div class="input-area">
+                    <input id="messageInput" type="text" placeholder="Type your question..." autocomplete="off" />
+                    <button id="sendBtn" class="btn btn-icon" type="button" aria-label="Send message">➤</button>
+                </div>
+            </div>
+        </main>
+
+        <p class="student-footer">Prototype academic chatbot — verify final details with admissions.</p>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
